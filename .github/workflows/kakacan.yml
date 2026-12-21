@@ -1,0 +1,123 @@
+name: kakacan
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+    - cron: "17 2 * * *"
+  push:
+    branches: [main]
+    paths: ["kakacan_paket.zip"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "install / probe / backfill / tick / train"
+        default: "tick"
+permissions:
+  contents: write
+env:
+  PYTHONUNBUFFERED: "1"
+  REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+jobs:
+  install:
+    if: github.event_name == 'push' || inputs.task == 'install'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: data-writer, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Paketi ac
+        run: |
+          git config user.name kakacan-bot; git config user.email kakacan-bot@users.noreply.github.com
+          if [ -f kakacan_paket.zip ]; then
+            if [ -f index.html ] && ! grep -q "Kakacan Signal" index.html && [ ! -f v1.html ]; then git mv index.html v1.html; fi
+            unzip -o -q kakacan_paket.zip -d . && git rm -q --cached kakacan_paket.zip && rm -f kakacan_paket.zip
+            git add -A && git commit -qm "Kakacan Signal kuruldu" || true
+            for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase -X theirs origin main; sleep $((i*3)); done
+          fi
+      - name: Veri dali
+        run: |
+          git clone -q --depth 1 -b data "$REPO_URL" ../data || (mkdir -p ../data && cd ../data && git init -q && git checkout -q --orphan data \
+            && git remote add origin "$REPO_URL" && echo veri > README.md && git add README.md \
+            && git -c user.name=kakacan-bot -c user.email=kakacan-bot@users.noreply.github.com commit -qm "veri dali" && git push -q origin data)
+      - run: pip install -q numpy scipy scikit-learn
+      - name: Kaynak testi ve gecmis veri (uzun surebilir)
+        run: |
+          python -m engine.cli probe --data ../data
+          python -m engine.cli backfill --data ../data
+      - name: Kaydet
+        run: |
+          cd ../data && git config user.name kakacan-bot && git config user.email kakacan-bot@users.noreply.github.com
+          git add -A && git commit -qm "gecmis veri" || true; git push -q origin data
+          cd "$GITHUB_WORKSPACE" && git add stats && git commit -qm "kaynak testi" || true
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase -X theirs origin main; sleep $((i*3)); done
+      - name: Ilk egitim
+        run: |
+          python -m engine.cli test
+          python -m engine.cli train --data ../data
+          git add models stats && git commit -qm "ilk egitim" || true
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase -X theirs origin main; sleep $((i*3)); done
+
+  tick:
+    if: github.event.schedule == '*/5 * * * *' || inputs.task == 'tick'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency: { group: data-writer, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: config.json }
+      - id: run
+        env: { BOT_TOKEN: "${{ secrets.BOT_TOKEN }}", CHAT_ID: "${{ secrets.CHAT_ID }}" }
+        run: |
+          git clone -q --depth 1 -b data "$REPO_URL" ../data || { echo "veri dali yok (kurulum bekleniyor)"; exit 0; }
+          pip install -q numpy
+          python -m engine.cli tick --data ../data
+      - name: Kaydet
+        run: |
+          [ -d ../data/.git ] || exit 0
+          cd ../data && git config user.name kakacan-bot && git config user.email kakacan-bot@users.noreply.github.com
+          git add -A && git commit -qm "tick" || exit 0
+          if [ "${{ steps.run.outputs.squash }}" = "1" ]; then
+            git checkout -q --orphan sq && git add -A && git commit -qm "veri $(date -u +%F)" && git push -q -f origin sq:data
+          else
+            for i in 1 2 3; do git push -q origin data && break; sleep 3; git pull -q --rebase origin data; done
+          fi
+
+  train:
+    if: github.event.schedule == '17 2 * * *' || inputs.task == 'train'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: { group: main-writer, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { BOT_TOKEN: "${{ secrets.BOT_TOKEN }}", CHAT_ID: "${{ secrets.CHAT_ID }}" }
+        run: |
+          git clone -q --depth 1 -b data "$REPO_URL" ../data || { echo "veri dali yok"; exit 0; }
+          pip install -q numpy scipy scikit-learn
+          python -m engine.cli test
+          python -m engine.cli train --data ../data
+          git config user.name kakacan-bot; git config user.email kakacan-bot@users.noreply.github.com
+          git add models stats && git commit -qm "gunluk egitim" || exit 0
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase -X theirs origin main; sleep $((i*3)); done
+
+  tools:
+    if: inputs.task == 'probe' || inputs.task == 'backfill'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: data-writer, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          git clone -q --depth 1 -b data "$REPO_URL" ../data
+          pip install -q numpy
+          python -m engine.cli ${{ inputs.task }} --data ../data
+          cd ../data && git config user.name kakacan-bot && git config user.email kakacan-bot@users.noreply.github.com
+          git add -A && git commit -qm "${{ inputs.task }}" || true; git push -q origin data
+          cd "$GITHUB_WORKSPACE" && git config user.name kakacan-bot && git config user.email kakacan-bot@users.noreply.github.com
+          git add stats && git commit -qm "${{ inputs.task }}" || exit 0
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase -X theirs origin main; sleep $((i*3)); done

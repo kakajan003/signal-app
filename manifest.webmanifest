@@ -1,0 +1,2 @@
+{"name":"Kakacan Signal","short_name":"Kakacan","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#07081a","theme_color":"#07081a","lang":"tr",
+ "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]}

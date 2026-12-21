@@ -1,0 +1,62 @@
+{
+  "_aciklama": "Sunucu ayarlari. Telefondan degistirmek icin: GitHub'da bu dosyayi ac, kalem simgesine bas, degeri degistir, Commit changes. Kod degisikligi gerekmez.",
+  "coins": ["BTC", "ETH", "SOL", "HYPE", "XAUT", "BNB", "LTC", "XMR", "ZEC"],
+  "horizons_min": [10, 30, 60, 120, 240],
+  "event_horizons_min": [10, 30, 60],
+  "event_window_mode": "rolling",
+  "payout": 0.80,
+  "promotion": {
+    "edge_points": 0.03,
+    "min_signals": 100,
+    "min_blocks": 3,
+    "max_day_share": 0.2,
+    "fdr_q": 0.10,
+    "holdout_frac": 0.20,
+    "holdout_min_signals": 30,
+    "holdout_edge_points": 0.0,
+    "shadow_min_days": 7,
+    "shadow_min_signals": 20,
+    "shadow_max_days": 60,
+    "retire_window": 50,
+    "max_models_per_combo": 8
+  },
+  "walkforward": {
+    "min_train_days": 30,
+    "test_days": 14,
+    "embargo_min": 240,
+    "max_rows_model": 30000,
+    "model_refit_days": 28
+  },
+  "candidates": {
+    "quantiles_low": [0.05, 0.10, 0.20],
+    "quantiles_high": [0.80, 0.90, 0.95],
+    "pair_top_k": 30,
+    "triple_top_k": 12,
+    "regime_top_k": 25,
+    "model_families": ["logit_l2", "logit_l1", "tree", "gbm", "nb", "knn"],
+    "model_thresholds": [0.55, 0.60],
+    "seed": 20261221
+  },
+  "data": {
+    "backfill_days": 365,
+    "keep_raw_days": 120,
+    "ffill_max_min": 30,
+    "snap_max_age_min": 10
+  },
+  "alerts": {
+    "telegram_event_setups": false,
+    "telegram_sharp_reversal": false,
+    "telegram_weekly_report": false,
+    "min_probability": 0.62
+  },
+  "meta": {
+    "min_ev": 0.0,
+    "drift_psi_high": 0.25,
+    "drift_shrink": 0.5
+  },
+  "repo": {
+    "owner": "kakajan003",
+    "name": "bot_bot",
+    "data_branch": "data"
+  }
+}

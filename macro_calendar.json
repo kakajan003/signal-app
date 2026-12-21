@@ -1,0 +1,275 @@
+{
+ "_note": "US macro events (UTC). Sources: federalreserve.gov FOMC calendars (2027 = revised tentative schedule of 2026-11-12; the Oct 26-27, 2027 meeting has no policy decision), bls.gov 2026 release schedule. 2027 CPI/NFP dates are added automatically from the weekly calendar feed once published.",
+ "events": [
+  {
+   "kind": "FOMC",
+   "utc": "2025-07-30T18:00:00Z",
+   "ms": 1753898400000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2025-09-17T18:00:00Z",
+   "ms": 1758132000000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2025-10-29T18:00:00Z",
+   "ms": 1761760800000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2025-12-10T19:00:00Z",
+   "ms": 1765393200000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2025-12-16T13:30:00Z",
+   "ms": 1765891800000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2025-12-18T13:30:00Z",
+   "ms": 1766064600000,
+   "note": ""
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-01-09T13:30:00Z",
+   "ms": 1767965400000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-01-13T13:30:00Z",
+   "ms": 1768311000000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-01-28T19:00:00Z",
+   "ms": 1769626800000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-02-11T13:30:00Z",
+   "ms": 1770816600000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-02-13T13:30:00Z",
+   "ms": 1770989400000,
+   "note": ""
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-03-06T13:30:00Z",
+   "ms": 1772803800000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-03-11T12:30:00Z",
+   "ms": 1773232200000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-03-18T18:00:00Z",
+   "ms": 1773856800000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-04-03T12:30:00Z",
+   "ms": 1775219400000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-04-10T12:30:00Z",
+   "ms": 1775824200000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-04-29T18:00:00Z",
+   "ms": 1777485600000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-05-08T12:30:00Z",
+   "ms": 1778243400000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-05-12T12:30:00Z",
+   "ms": 1778589000000,
+   "note": ""
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-06-05T12:30:00Z",
+   "ms": 1780662600000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-06-10T12:30:00Z",
+   "ms": 1781094600000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-06-17T18:00:00Z",
+   "ms": 1781719200000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-07-02T12:30:00Z",
+   "ms": 1782995400000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-07-14T12:30:00Z",
+   "ms": 1784032200000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-07-29T18:00:00Z",
+   "ms": 1785348000000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-08-07T12:30:00Z",
+   "ms": 1786105800000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-08-12T12:30:00Z",
+   "ms": 1786537800000,
+   "note": ""
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-09-04T12:30:00Z",
+   "ms": 1788525000000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-09-11T12:30:00Z",
+   "ms": 1789129800000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-09-16T18:00:00Z",
+   "ms": 1789581600000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-10-02T12:30:00Z",
+   "ms": 1790944200000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-10-14T12:30:00Z",
+   "ms": 1791981000000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-10-28T18:00:00Z",
+   "ms": 1793210400000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-11-06T13:30:00Z",
+   "ms": 1793971800000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-11-10T13:30:00Z",
+   "ms": 1794317400000,
+   "note": ""
+  },
+  {
+   "kind": "NFP",
+   "utc": "2026-12-04T13:30:00Z",
+   "ms": 1796391000000,
+   "note": "Employment Situation"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2026-12-09T19:00:00Z",
+   "ms": 1796842800000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "CPI",
+   "utc": "2026-12-10T13:30:00Z",
+   "ms": 1796909400000,
+   "note": ""
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-01-27T19:00:00Z",
+   "ms": 1801076400000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-03-17T18:00:00Z",
+   "ms": 1805306400000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-04-28T18:00:00Z",
+   "ms": 1808935200000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-06-09T18:00:00Z",
+   "ms": 1812564000000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-07-28T18:00:00Z",
+   "ms": 1816797600000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-09-15T18:00:00Z",
+   "ms": 1821031200000,
+   "note": "policy statement"
+  },
+  {
+   "kind": "FOMC",
+   "utc": "2027-11-17T19:00:00Z",
+   "ms": 1826478000000,
+   "note": "policy statement"
+  }
+ ]
+}
